@@ -67,9 +67,9 @@
     <p>DeepSeek-V4-Flash · 需要环境变量或仓库根目录 .env 中的 DEEPSEEK_API_KEY</p>
   </header>
   <div id="messages"></div>
-  <form id="form">
+  <form id="form" action="javascript:void(0)" onsubmit="return false">
     <textarea id="input" placeholder="输入消息…" rows="1" autofocus></textarea>
-    <button type="submit" id="send">发送</button>
+    <button type="button" id="send">发送</button>
   </form>
   <script>
     const messages = document.getElementById('messages')
@@ -86,15 +86,7 @@
       return el
     }
 
-    input.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' && !event.shiftKey) {
-        event.preventDefault()
-        form.requestSubmit()
-      }
-    })
-
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault()
+    async function sendMessage() {
       const text = input.value.trim()
       if (!text) return
       input.value = ''
@@ -139,6 +131,22 @@
         input.disabled = false
         send.disabled = false
         input.focus()
+      }
+    }
+
+    send.addEventListener('click', () => {
+      void sendMessage()
+    })
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault()
+      void sendMessage()
+    })
+
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault()
+        void sendMessage()
       }
     })
   </script>
